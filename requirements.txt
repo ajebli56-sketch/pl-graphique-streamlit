@@ -1,4 +1,4 @@
 streamlit
-pulp
+pulp[cbc]
 numpy
 matplotlib

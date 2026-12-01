@@ -40,8 +40,8 @@ if st.button("Résoudre et Tracer"):
     sense_pulp = pulp.LpMaximize if sens == "Maximiser" else pulp.LpMinimize
     prob = pulp.LpProblem("PL_Graphique", sense_pulp)
 
-    x = pulp.LpVariable("x", lowBound=0)
-    y = pulp.LpVariable("y", lowBound=0)
+    x = prob.add_variable("x", lowBound=0)
+    y = prob.add_variable("y", lowBound=0)
 
     # Objectif
     prob += c_x * x + c_y * y, "Z"
@@ -71,7 +71,6 @@ if st.button("Résoudre et Tracer"):
     # --- 4. Représentation Graphique ---
     st.header("4. Approche Graphique")
     
-    # Déterminer les bornes du graphique
     max_val = 10.0
     for a, b, op, rhs in contraintes:
         if a > 0 and rhs > 0:
@@ -84,7 +83,6 @@ if st.button("Résoudre et Tracer"):
     x_vals = np.linspace(0, max_val, 400)
     fig, ax = plt.subplots(figsize=(8, 6))
 
-    # Tracer chaque droite de contrainte
     for idx, (a, b, op, rhs) in enumerate(contraintes):
         label = f"{a}x + {b}y {op} {rhs}"
         if b != 0:
@@ -93,7 +91,6 @@ if st.button("Résoudre et Tracer"):
         elif a != 0:
             ax.axvline(x=rhs / a, linestyle="--", label=label)
 
-    # Hachurer la zone réalisable (grille de points)
     X, Y = np.meshgrid(np.linspace(0, max_val, 300), np.linspace(0, max_val, 300))
     feasible = np.ones(X.shape, dtype=bool)
     for a, b, op, rhs in contraintes:
@@ -106,7 +103,6 @@ if st.button("Résoudre et Tracer"):
 
     ax.imshow(feasible.astype(int), extent=(0, max_val, 0, max_val), origin="lower", cmap="Greens", alpha=0.25, aspect="auto")
 
-    # Afficher le point optimal et la droite iso-valeur
     if x_opt is not None:
         ax.scatter([x_opt], [y_opt], color="red", zorder=5, s=80, label=f"Optimum ({x_opt:.2f}, {y_opt:.2f})")
         if c_y != 0:

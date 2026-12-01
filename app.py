@@ -55,8 +55,8 @@ if st.button("Résoudre et Tracer"):
         else:
             prob += (a * x + b * y == rhs), f"C{idx+1}"
 
-    prob.solve()
-    statut = pulp.LpStatus[prob.status]
+    stats = prob.solve()
+    statut = stats.status_str
 
     st.header("3. Résultats")
     if statut == "Optimal":
